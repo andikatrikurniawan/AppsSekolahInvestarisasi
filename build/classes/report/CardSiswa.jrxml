@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="504" pageHeight="360" columnWidth="484" leftMargin="10" rightMargin="10" topMargin="20" bottomMargin="10" uuid="052f3f5e-daf0-41cf-84f2-b6df8e483695">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="id" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT * FROM tb_siswa WHERE ID_Siswa = $P{id}]]>
+	</queryString>
+	<field name="ID_Siswa" class="java.lang.String"/>
+	<field name="Nama_Siswa" class="java.lang.String"/>
+	<field name="Kelas" class="java.lang.String"/>
+	<field name="Umur" class="java.lang.Integer"/>
+	<field name="Jenis_Kelamin" class="java.lang.String"/>
+	<field name="Tanggal_Lahir" class="java.sql.Date"/>
+	<field name="Alamat" class="java.lang.String"/>
+	<background>
+		<band/>
+	</background>
+	<title>
+		<band height="72">
+			<frame>
+				<reportElement mode="Opaque" x="-13" y="-20" width="509" height="92" backcolor="#009966" uuid="2a7e210d-825e-42c5-b953-0a60493e1e3e"/>
+				<staticText>
+					<reportElement x="125" y="20" width="234" height="42" forecolor="#FFFFFF" uuid="0be7d13f-2c42-4499-9a8a-ca7db20f7e33"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="14" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Sekolah Dasar Negeri 14 Ciracas]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="125" y="62" width="234" height="20" forecolor="#FFFFFF" uuid="3b1a187d-6ada-4023-ba33-c59f5c7a684e"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="14" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Kartu SIswa]]></text>
+				</staticText>
+			</frame>
+		</band>
+	</title>
+	<detail>
+		<band height="243">
+			<textField isStretchWithOverflow="true">
+				<reportElement x="361" y="11" width="96" height="22" uuid="340bb573-c0a9-4afd-bf68-6672c6eba42e"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ID_Siswa}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="361" y="31" width="96" height="22" uuid="1bcf9c1d-de0d-4243-b7b6-12a632a36cc6"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{Nama_Siswa}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="361" y="51" width="96" height="22" uuid="6743944b-3eb1-4f4a-afe3-aa23d1981bb2"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{Kelas}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="361" y="71" width="96" height="22" uuid="1377849d-20a4-4b11-9952-379578970e64"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{Umur}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="361" y="91" width="96" height="22" uuid="a99222c5-0697-4a65-97ef-880733943ed6"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{Jenis_Kelamin}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="361" y="111" width="96" height="22" uuid="829882f4-e087-4726-9a05-6580696400d0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.SimpleDateFormat(
+    "d MMMM yyyy",
+    new java.util.Locale("id", "ID")
+).format($F{Tanggal_Lahir})]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Transparent" x="214" y="11" width="112" height="22" forecolor="#000000" backcolor="#E6E6E6" uuid="cd8b1437-7cb8-4825-82f7-41d527c45fe0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ID]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="214" y="31" width="112" height="22" forecolor="#000000" backcolor="#E6E6E6" uuid="33a31e63-8a88-4241-9216-06c25f4bda16"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nama ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="214" y="51" width="112" height="22" forecolor="#000000" backcolor="#E6E6E6" uuid="186ab12d-7c5b-4a45-89a6-f35fa8e5d9f1"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Kelas]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="214" y="71" width="112" height="22" forecolor="#000000" backcolor="#E6E6E6" uuid="eabbdb41-c4b7-465e-8386-464c20ea6ae2"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Umur]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="214" y="91" width="112" height="22" forecolor="#000000" backcolor="#E6E6E6" uuid="46473f3a-6add-4a57-9d32-e022013f563d"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Jenis Kelamin]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="214" y="111" width="112" height="22" forecolor="#000000" backcolor="#E6E6E6" uuid="e91426b4-b765-4572-9c43-bf3e024126d0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Tanggal Lahir]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="326" y="11" width="35" height="22" uuid="fe6fd2e1-f6c0-422b-90cc-60940992dd05"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="326" y="53" width="35" height="22" uuid="c486a2a8-e864-473c-9b01-b53a23bc4747"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="326" y="33" width="35" height="22" uuid="aca2f055-9976-42d8-9255-647e56f715c3"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="326" y="73" width="35" height="22" uuid="9d308292-059d-48f3-9518-eeab8d6906c7"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="326" y="93" width="35" height="22" uuid="7f5bca4b-ae6f-4d01-af8a-7078b659a076"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="326" y="111" width="35" height="22" uuid="48b7e08c-3b3e-46cc-af10-8807ffc2444c"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="383" y="145" width="90" height="20" uuid="7c90f4ce-84f0-4baf-af84-0aedfc7d2990"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.SimpleDateFormat("d MMMM yyyy",
+new java.util.Locale("id")).format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="315" y="145" width="68" height="20" uuid="ec8f8805-b9c7-4020-a2ba-c92049b6e070"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Jakarta, ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="310" y="165" width="163" height="20" uuid="1c42663b-7d0a-48df-9ca1-0138686f13df"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Kepala Sekolah SDN 14 Ciracas]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="326" y="223" width="127" height="20" uuid="8aadd43f-cec9-46bb-9906-59135339bc86"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Agus Timorwoko, S.Pd]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="65" y="13" width="84" height="102" uuid="4b380b50-2795-4b16-b148-623df8aaed50"/>
+				<graphicElement>
+					<pen lineWidth="0.2"/>
+				</graphicElement>
+			</rectangle>
+			<componentElement>
+				<reportElement x="14" y="133" width="200" height="40" uuid="15579aa9-f9a6-4ea2-aeca-28022d31c199"/>
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false" barHeight="50">
+					<jr:codeExpression><![CDATA[$F{Nama_Siswa}]]></jr:codeExpression>
+				</jr:barbecue>
+			</componentElement>
+		</band>
+	</detail>
+	<columnFooter>
+		<band/>
+	</columnFooter>
+	<summary>
+		<band/>
+	</summary>
+</jasperReport>
